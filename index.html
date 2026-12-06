@@ -181,6 +181,61 @@ const supabaseClient = supabase.createClient(
     SUPABASE_KEY
 );
 </script>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const mesaj = document.getElementById("registerMessage");
+
+    const icName = document.getElementById("ic_name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const password2 = document.getElementById("password2").value;
+
+    if (password !== password2) {
+        mesaj.textContent = "Şifreler eşleşmiyor!";
+        return;
+    }
+
+    if (password.length < 8) {
+        mesaj.textContent = "Şifre en az 8 karakter olmalı!";
+        return;
+    }
+
+    mesaj.textContent = "Başvurun gönderiliyor...";
+
+    try {
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    ic_name: icName,
+                    fivem_hours: document.getElementById("fivem_hours").value,
+                    steam_hex: document.getElementById("steam_hex").value.trim(),
+                    character_age: document.getElementById("character_age").value,
+                    role_info: document.getElementById("role_info").value,
+                    old_family: document.getElementById("old_family").value,
+                    reason: document.getElementById("reason").value,
+                    active_hours: document.getElementById("active_hours").value
+                }
+            }
+        });
+
+        if (error) throw error;
+
+        mesaj.textContent =
+            "Başvurun alındı! E-posta doğrulaması gerekiyorsa Gmail adresini kontrol et. Yönetici onayı bekleniyor.";
+
+        document.getElementById("registerForm").reset();
+
+    } catch (error) {
+        mesaj.textContent = "Hata: " + error.message;
+    }
+});
+</script>
+
 </body>
 <section id="uyeler" class="members-section">
   <h2>✦ KILIÇHAN ÜYE PROFİLLERİ ✦</h2>

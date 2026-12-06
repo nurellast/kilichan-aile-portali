@@ -224,7 +224,14 @@ document.getElementById("registerForm").addEventListener("submit", async functio
         });
 
         if (error) throw error;
+const { error: uyeHata } = await supabaseClient
+    .from("ÜYELER")
+    .insert([{
+        ic_isim: icName,
+        rutbe: "Başvuru Bekliyor"
+    }]);
 
+if (uyeHata) throw uyeHata;
         mesaj.textContent =
             "Başvurun alındı! E-posta doğrulaması gerekiyorsa Gmail adresini kontrol et. Yönetici onayı bekleniyor.";
 

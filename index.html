@@ -372,10 +372,12 @@ document.getElementById("registerForm").addEventListener("submit", async functio
 
         const { error: uyeHata } = await supabaseClient
             .from("ÜYELER")
-            .insert([{
-                "İc isim": icName,
-                "Rütbe": "Başvuru Bekliyor"
-            }]);
+.insert([{
+    "İc isim": icName,
+    "Rütbe": "Başvuru Bekliyor",
+    "Durum": "Beklemede"
+}]);
+            
 
         if (uyeHata) throw uyeHata;
 
